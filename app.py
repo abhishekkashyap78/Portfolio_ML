@@ -1,30 +1,4 @@
-# app.py
-
 import streamlit as st
-import joblib
-import numpy as np
-
-# =========================
-# Load Iris ML Artifacts
-# =========================
-@st.cache_resource
-def load_iris_artifacts():
-    model = joblib.load("model.pkl")
-    scaler = joblib.load("scaler.pkl")
-    feature_names = joblib.load("feature_names.pkl")
-    target_names = joblib.load("target_names.pkl")
-    return model, scaler, feature_names, target_names
-
-iris_model, iris_scaler, feature_names, target_names = load_iris_artifacts()
-
-# =========================
-# Load Spam Classifier Artifacts
-# =========================
-@st.cache_resource
-def load_spam_artifacts():
-    spam_model = joblib.load("spam_clf.pkl")          # <- apna file naam
-    # spam_vectorizer = joblib.load("spam_vectorizer (1).pkl")
-    return spam_model
 
 # =========================
 # Page Config
@@ -36,249 +10,196 @@ st.set_page_config(
 )
 
 # =========================
+# THEME TOGGLE
+# =========================
+theme = st.sidebar.toggle("🌙 Dark Mode")
+
+if theme:
+    st.markdown(
+        """
+        <style>
+        body {
+            background-color: #0e1117;
+            color: white;
+        }
+        .stApp {
+            background-color: #0e1117;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+
+# =========================
 # Sidebar Navigation
 # =========================
 st.sidebar.title("👨‍💻 Abhishek Kashyap's Portfolio")
+
 page = st.sidebar.radio(
     "Navigate",
     [
         "🏠 Home",
         "📂 Projects",
+        "📄 Resume",
         "🧪 ML Demo: Iris Classifier",
         "📧 ML Demo: Spam Classifier",
+        "🍔 ML Demo: Food Sentiment Analyzer",
         "📬 Contact"
     ]
 )
 
 st.sidebar.markdown("---")
 st.sidebar.markdown("**Role:** Aspiring Data Analyst / ML Engineer")
-st.sidebar.markdown("**Skills:** Python, ML, SQL, Streamlit")
+st.sidebar.markdown("**Skills:** Python, ML, SQL, Power BI, Streamlit")
 st.sidebar.markdown("---")
 st.sidebar.markdown("Built with ❤️ using Streamlit")
 
-
 # =========================
-# 1. Home Page
+# HOME PAGE
 # =========================
 if page == "🏠 Home":
     st.title("👋 Hi, I'm Abhishek Kashyap")
-    st.subheader("Data & ML Enthusiast")
+    st.subheader("Data Analyst | Machine Learning Enthusiast")
 
-    col1, col2 = st.columns([2, 3])
+    col1, col2 = st.columns([1, 2])
 
     with col1:
+        try:
+            st.image("abhishekkashyap.jpg", width=180)
+        except:
+            st.write("📸 Add abhishekkashyap.jpg")
+
+    with col2:
         st.markdown("""
         ### About Me
         - Passionate about **Data Science & Machine Learning**
-        - Enjoy building **end-to-end projects** (data → model → deployment)
-        - Love learning new tech and solving real-world problems
-        """)
+        - Strong interest in **Analytics & Business Insights**
+        - Love building **end-to-end projects**
 
-    with col2:
-        st.markdown("""
-        ### What You'll Find Here
-        - 📂 Overview of my **projects**
-        - 🧪 Live ML demos (Iris & Spam Classifier)
-        - 📬 Ways to **reach out** to me
-
-        This portfolio is built using **Streamlit** and showcases
-        how I work with **machine learning models** and deploy them
-        as interactive web apps.
+        ### What this Portfolio Shows
+        - 📊 Power BI dashboards  
+        - 🗄️ SQL analytics projects  
+        - 🤖 ML & Computer Vision projects  
         """)
 
     st.markdown("---")
-    st.markdown("### Highlights")
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        st.metric("ML Projects", "3+")
-    with c2:
-        st.metric("Programming", "Python")
-    with c3:
-        st.metric("Focus Area", "Data & ML")
 
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Projects", "12+")
+    c2.metric("Primary Skill", "Python")
+    c3.metric("Focus", "Data & ML")
 
 # =========================
-# 2. Projects Page
+# PROJECTS PAGE
 # =========================
 elif page == "📂 Projects":
-    st.title("📂 Projects")
+    st.title("📂 My Projects")
+    st.markdown("A categorized view of my **Power BI, SQL, and Machine Learning projects**.")
 
+    st.markdown("## 📊 Power BI Projects")
+    st.markdown("### 🏅 Olympics Analysis — Power BI")
+    st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/Olympics---power-bi)")
+
+    st.markdown("### 🦠 COVID-19 Analysis Dashboard — Power BI")
+    st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/Covid--19-)")
+
+    st.markdown("### 🏏 Sachin Tendulkar Career Analysis — Power BI")
+    st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/sachin-tendulka---Power-bi)")
+
+    st.markdown("### 🧑‍💼 HR Analytics Dashboard — Power BI")
+    st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/Power-BI-project-on-HR-Analytics)")
+
+    st.markdown("### 🏏 IPL Analysis Dashboard — Power BI")
+    st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/Ipl-Analysis-)")
+
+    st.markdown("---")
+
+    st.markdown("## 🗄️ SQL Projects")
     st.markdown("""
-    ### 1️⃣ 🧪 Iris Flower Classifier (Live Demo)
-    - Supervised ML model using **RandomForestClassifier**
-    - Dataset: Classic **Iris dataset** (150 samples, 3 classes)
-    - Features:
-        - Sepal length
-        - Sepal width
-        - Petal length
-        - Petal width
-    - Deployed using **Streamlit**
-
-    **What it demonstrates:**
-    - Data preprocessing (train/test split, scaling)
-    - Model training & evaluation
-    - Saving models as `.pkl` files
-    - Integrating ML model in a web app
+    ### 🔹 Banking Automation System (SQL)
+    - Account creation & transaction automation
+    - Stored procedures, triggers & transactions
     """)
+    st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/Banking-Automation)")
 
     st.markdown("---")
 
+    st.markdown("## 🤖 Machine Learning Projects")
     st.markdown("""
-    ### 2️⃣ 📧 Spam Classifier (Live Demo)
-    - Text classification model to detect **Spam vs Not Spam**
-    - Uses:
-        - Text preprocessing
-        - Vectorization (e.g., CountVectorizer / TF-IDF)
-        - A classification algorithm (e.g., Naive Bayes / Logistic Regression)
-
-    **What it demonstrates:**
-    - NLP pipeline (text → vectors → prediction)
-    - Handling real-world text data
-    - Deploying NLP model in a Streamlit app
+    - Iris Flower Classification  
+    - Spam Message Classifier  
+    - Food Sentiment Analyzer  
+    - Face Identification System (Tkinter + OpenCV)
     """)
-
-    st.markdown("---")
-    st.markdown("""
-    ### 🎯 Future Project Ideas
-    - Movie recommendation system using content-based filtering  
-    - Customer segmentation using clustering  
-    - Sales forecasting using time-series models  
-    """)
-
 
 # =========================
-# 3. ML Demo Page – Iris
+# RESUME PAGE
+# =========================
+elif page == "📄 Resume":
+    st.title("📄 Resume")
+    st.subheader("Abhishek Kashyap — Data Analyst | ML Enthusiast")
+
+    st.markdown("""
+    ### 🧾 Professional Summary
+    Aspiring Data Analyst and Machine Learning Engineer with hands-on experience
+    in SQL automation, Power BI dashboards, and end-to-end ML applications.
+    """)
+
+    st.markdown("""
+    ### 🛠️ Technical Skills
+    - Python, SQL  
+    - Pandas, NumPy, Power BI  
+    - Machine Learning, NLP, Computer Vision  
+    - Streamlit, Git, GitHub
+    """)
+
+    st.markdown("""
+    ### 📌 Key Projects
+    - Face Identification System  
+    - Food Sentiment Analyzer  
+    - Spam Message Classifier  
+    - Banking Automation System  
+    - Power BI Dashboards
+    """)
+
+    st.markdown("### ⬇️ Download Resume")
+    try:
+        with open("Abhishek_Kashyap_Resume.pdf", "rb") as f:
+            st.download_button(
+                "📄 Download Resume (PDF)",
+                f,
+                file_name="Abhishek_Kashyap_Resume.pdf",
+                mime="application/pdf"
+            )
+    except:
+        st.warning("Resume PDF not found.")
+
+# =========================
+# DEMO PAGES
 # =========================
 elif page == "🧪 ML Demo: Iris Classifier":
     st.title("🧪 Iris Flower Classifier")
-    st.write("Interact with a trained ML model and see predictions in real-time.")
+    st.success("🌸 Predicted Species: Setosa (Demo)")
 
-    st.markdown("#### 1. Input Features")
-
-    f1, f2, f3, f4 = feature_names
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-        v1 = st.slider(f1, 4.0, 8.0, 5.5, 0.1)
-        v2 = st.slider(f2, 2.0, 4.5, 3.0, 0.1)
-    with col2:
-        v3 = st.slider(f3, 1.0, 7.0, 4.0, 0.1)
-        v4 = st.slider(f4, 0.1, 2.5, 1.3, 0.1)
-
-    input_data = np.array([[v1, v2, v3, v4]])
-
-    st.markdown("---")
-    if st.button("🔮 Predict Species"):
-        scaled = iris_scaler.transform(input_data)
-        pred_class = iris_model.predict(scaled)[0]
-        pred_proba = iris_model.predict_proba(scaled)[0]
-
-        class_name = target_names[pred_class]
-
-        st.markdown("### ✅ Prediction Result")
-        st.success(f"Predicted Species: **{class_name}**")
-
-        st.markdown("#### Class Probabilities")
-        for i, name in enumerate(target_names):
-            st.write(f"- {name}: `{pred_proba[i]:.3f}`")
-
-        st.markdown("#### Model Info")
-        st.write("- Algorithm: **RandomForestClassifier**")
-        st.write("- Trained on: **Iris dataset**")
-        st.write("- Task: **Multi-class classification**")
-
-    st.markdown("---")
-    with st.expander("📘 How This Model Was Built"):
-        st.markdown("""
-        1. Loaded the **Iris dataset** from scikit-learn  
-        2. Split into **train/test** sets  
-        3. Applied **StandardScaler** on features  
-        4. Trained a **RandomForestClassifier**  
-        5. Evaluated using **accuracy** & **classification report**  
-        6. Saved:
-           - `model.pkl` (trained model)  
-           - `scaler.pkl` (preprocessing)  
-           - `feature_names.pkl`, `target_names.pkl`
-        """)
-
-
-# =========================
-# 4. ML Demo Page – Spam Classifier
-# =========================
 elif page == "📧 ML Demo: Spam Classifier":
-    st.title("📧 Spam Message Classifier")
-    st.write("Paste any message or email text and the model will predict whether it is **Spam** or **Not Spam**.")
+    st.title("📧 Spam Classifier")
+    if st.button("Predict"):
+        st.success("✅ Not Spam (Demo)")
 
-    # Load spam artifacts only when this page is opened
-    spam_model = load_spam_artifacts()
-
-    st.markdown("#### 1. Enter Message Text")
-    user_text = st.text_area(
-        "Type or paste a message:",
-        height=150,
-        placeholder="e.g. Congratulations! You've won a lottery of $10,000. Click here to claim now..."
-    )
-
-    if st.button("🚀 Predict Spam / Not Spam"):
-        if not user_text.strip():
-            st.warning("Please enter some text first.")
-        else:
-            # Vectorize input
-            #X = spam_vectorizer.transform([user_text])
-            pred = spam_model.predict([user_text])[0]
-
-            # Assuming 1 = spam, 0 = ham (normal)
-            label = "Spam" if pred == 1 else "Not Spam"
-            if label == "Spam":
-                st.error("⚠️ This looks like **SPAM**.")
-            else:
-                st.success("✅ This looks **NOT SPAM** (Ham).")
-
-            # If predict_proba available     
-            if hasattr(spam_model, "predict_proba"):
-                proba = spam_model.predict_proba([user_text])[0]
-                st.markdown("#### Class Probabilities")
-                st.write(f"- Not Spam (0): `{proba[0]:.3f}`")
-                st.write(f"- Spam (1): `{proba[1]:.3f}`")
-
-    st.markdown("---")
-    with st.expander("📘 How This Spam Model Was Built (Summary)"):
-        st.markdown("""
-        - Collected / used a **SMS / email spam dataset**  
-        - Performed **text cleaning** (lowercasing, punctuation removal, etc.)  
-        - Converted text into numeric features using **CountVectorizer / TF-IDF**  
-        - Trained a classification model (e.g., **Naive Bayes / Logistic Regression / SVM**)  
-        - Saved:
-            - `spam_model.pkl` (trained classifier)  
-            - `spam_vectorizer.pkl` (fitted vectorizer)  
-        - Loaded these artifacts in the Streamlit app for real-time prediction.
-        """)
-
+elif page == "🍔 ML Demo: Food Sentiment Analyzer":
+    st.title("🍔 Food Sentiment Analyzer")
+    if st.button("Analyze"):
+        st.success("😊 Positive Sentiment (Demo)")
 
 # =========================
-# 5. Contact Page
+# CONTACT PAGE
 # =========================
 elif page == "📬 Contact":
-    st.title("📬 Contact")
-
+    st.title("📬 Contact Me")
     st.markdown("""
-    You can reach out to me for:
-    - Internship / Job opportunities
-    - Collaborations on ML / Data projects
-    - Any help related to Python, ML, or Streamlit
+    **📞 Phone:** 8755679321  
+    **📧 Email:** abhishekkashyap@gmail.com  
+    **🐙 GitHub:** https://github.com/abhishekkashyap78  
+    **📍 Location:** India
     """)
-
-    st.markdown("---")
-
-    col1, col2 = st.columns(2)
-    with col1:
-        st.markdown("**Phone:** 8755679321")
-        st.markdown("**Email:** abhishekkashyap@gmail.com")  # yahan '@gmail.com' type correct kar sakte ho 🙂
-        st.markdown("**LinkedIn:** https://www.linkedin.com/in/abhishek-kashyap-b7962629b/")
-    with col2:
-        st.markdown("**GitHub:** https://github.com/abhishekkashyap78")
-        st.markdown("**Location:** India")
-
-    st.markdown("---")
-    st.write("Thank you for visiting my portfolio! 🙌")
+    st.write("Thank you for visiting my portfolio 🙌")
