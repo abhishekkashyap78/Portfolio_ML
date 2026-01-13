@@ -256,20 +256,45 @@ elif page == "📂 Projects":
 # =========================
 elif page == "📄 Resume":
     st.title("📄 Resume")
+    st.subheader("Abhishek Kashyap — Data Analyst | ML Enthusiast")
 
     st.markdown("""
-    ### Professional Summary
-    Aspiring Data Analyst & ML Engineer with experience in Power BI dashboards,
-    SQL automation, and machine learning applications.
+    ### 🧾 Professional Summary
+    Aspiring Data Analyst and Machine Learning Engineer with hands-on experience
+    in building Power BI dashboards, SQL automation systems, and end-to-end
+    machine learning applications. Strong analytical mindset with a focus on
+    transforming data into actionable business insights.
     """)
 
     st.markdown("""
-    ### Skills
-    - Python, SQL  
-    - Power BI, Excel  
-    - Machine Learning, NLP  
-    - Streamlit, GitHub
+    ### 🛠️ Technical Skills
+    - **Programming:** Python, SQL  
+    - **Data Analysis:** Pandas, NumPy, Excel, Power BI  
+    - **Machine Learning:** Supervised ML, NLP, Computer Vision  
+    - **Tools & Platforms:** Streamlit, Git, GitHub  
     """)
+
+    st.markdown("""
+    ### 📌 Key Projects
+    - Face Identification System (OpenCV, Tkinter)  
+    - Food Sentiment Analyzer (NLP + Streamlit)  
+    - Spam Message Classifier (Machine Learning, NLP)  
+    - Banking Automation System (SQL, Stored Procedures)  
+    - Power BI Dashboards (HR, IPL, COVID-19, Olympics)  
+    """)
+
+    st.markdown("### ⬇️ Download Resume")
+
+    try:
+        with open("Abhishek_Kashyap_Resume.pdf", "rb") as f:
+            st.download_button(
+                label="📄 Download Resume (PDF)",
+                data=f,
+                file_name="Abhishek_Kashyap_Resume.pdf",
+                mime="application/pdf"
+            )
+    except FileNotFoundError:
+        st.warning("⚠️ Resume PDF not found. Please upload it to the project folder.")
 
 # =========================
 # CONTACT PAGE
