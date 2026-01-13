@@ -41,9 +41,6 @@ page = st.sidebar.radio(
         "🏠 Home",
         "📂 Projects",
         "📄 Resume",
-        "🧪 ML Demo: Iris Classifier",
-        "📧 ML Demo: Spam Classifier",
-        "🍔 ML Demo: Food Sentiment Analyzer",
         "📬 Contact"
     ]
 )
@@ -51,7 +48,6 @@ page = st.sidebar.radio(
 st.sidebar.markdown("---")
 st.sidebar.markdown("**Role:** Aspiring Data Analyst / ML Engineer")
 st.sidebar.markdown("**Skills:** Python, ML, SQL, Power BI, Streamlit")
-st.sidebar.markdown("---")
 st.sidebar.markdown("Built with ❤️ using Streamlit")
 
 # =========================
@@ -72,64 +68,187 @@ if page == "🏠 Home":
     with col2:
         st.markdown("""
         ### About Me
-        - Passionate about **Data Science & Machine Learning**
-        - Strong interest in **Analytics & Business Insights**
-        - Love building **end-to-end projects**
+        - Passionate about **Data Science & Analytics**
+        - Strong interest in **Business Insights**
+        - Experience with **Power BI, SQL & ML projects**
 
-        ### What this Portfolio Shows
-        - 📊 Power BI dashboards  
-        - 🗄️ SQL analytics projects  
-        - 🤖 ML & Computer Vision projects  
+        ### Portfolio Highlights
+        - 📊 Interactive Power BI Dashboards  
+        - 🗄️ SQL Automation Projects  
+        - 🤖 Machine Learning Applications  
         """)
 
     st.markdown("---")
-
     c1, c2, c3 = st.columns(3)
     c1.metric("Projects", "12+")
     c2.metric("Primary Skill", "Python")
-    c3.metric("Focus", "Data & ML")
+    c3.metric("Focus", "Data Analytics & ML")
 
 # =========================
 # PROJECTS PAGE
 # =========================
 elif page == "📂 Projects":
     st.title("📂 My Projects")
-    st.markdown("A categorized view of my **Power BI, SQL, and Machine Learning projects**.")
 
+    # ---------- POWER BI ----------
     st.markdown("## 📊 Power BI Projects")
-    st.markdown("### 🏅 Olympics Analysis — Power BI")
+
+    st.markdown("""
+    ### 🏅 Olympics Analysis Dashboard
+    **Description:**  
+    An interactive dashboard analyzing Olympic medal trends across countries and sports.  
+
+    **Key Insights:**  
+    - Top-performing countries over time  
+    - Medal distribution by sport & gender  
+
+    **Tools:** Power BI, DAX, Excel  
+    """)
     st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/Olympics---power-bi)")
-
-    st.markdown("### 🦠 COVID-19 Analysis Dashboard — Power BI")
-    st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/Covid--19-)")
-
-    st.markdown("### 🏏 Sachin Tendulkar Career Analysis — Power BI")
-    st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/sachin-tendulka---Power-bi)")
-
-    st.markdown("### 🧑‍💼 HR Analytics Dashboard — Power BI")
-    st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/Power-BI-project-on-HR-Analytics)")
-
-    st.markdown("### 🏏 IPL Analysis Dashboard — Power BI")
-    st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/Ipl-Analysis-)")
-
     st.markdown("---")
 
-    st.markdown("## 🗄️ SQL Projects")
     st.markdown("""
-    ### 🔹 Banking Automation System (SQL)
-    - Account creation & transaction automation
-    - Stored procedures, triggers & transactions
+    ### 🦠 COVID-19 Analysis Dashboard
+    **Description:**  
+    A global COVID-19 analysis showing confirmed cases, deaths, and recovery trends.  
+
+    **Key Insights:**  
+    - Country-wise impact comparison  
+    - Daily growth trends  
+
+    **Tools:** Power BI, SQL, Excel  
+    """)
+    st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/Covid--19-)")
+    st.markdown("---")
+
+    st.markdown("""
+    ### 🏏 Sachin Tendulkar Career Analysis
+    **Description:**  
+    A detailed analysis of Sachin Tendulkar’s cricket career using match-wise data.  
+
+    **Key Insights:**  
+    - Performance by year and format  
+    - Century & consistency analysis  
+
+    **Tools:** Power BI, Excel  
+    """)
+    st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/sachin-tendulka---Power-bi)")
+    st.markdown("---")
+
+    st.markdown("""
+    ### 🧑‍💼 HR Analytics Dashboard
+    **Description:**  
+    HR dashboard focusing on employee attrition and performance metrics.  
+
+    **Key Insights:**  
+    - Attrition by department & experience  
+    - Salary vs retention analysis  
+
+    **Tools:** Power BI, DAX  
+    """)
+    st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/Power-BI-project-on-HR-Analytics)")
+    st.markdown("---")
+
+    st.markdown("""
+    ### 🏏 IPL Analysis Dashboard
+    **Description:**  
+    IPL match and player performance analysis across multiple seasons.  
+
+    **Key Insights:**  
+    - Top teams & players  
+    - Toss impact on match results  
+
+    **Tools:** Power BI, Excel  
+    """)
+    st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/Ipl-Analysis-)")
+
+    # ---------- SQL ----------
+    st.markdown("---")
+    st.markdown("## 🗄️ SQL Project")
+
+    st.markdown("""
+    ### 🏦 Banking Automation System
+    **Description:**  
+    SQL-based system for automating banking operations.
+
+    **Features:**  
+    - Account creation  
+    - Transaction management  
+    - Stored procedures & triggers  
+
+    **Tools:** MySQL / SQL Server  
     """)
     st.markdown("[🔗 View Project](https://github.com/abhishekkashyap78/Banking-Automation)")
 
+   
+ # ---------- ML PROJECTS ----------
+    st.markdown("---")
+    st.markdown("## 🤖 Machine Learning Projects")
+
+    st.markdown("""
+    ### 🌸 Iris Flower Classification
+    **Description:**  
+    Built a supervised machine learning model to classify Iris flower species based on sepal and petal measurements.
+
+    **What I Did:**  
+    - Data preprocessing & feature selection  
+    - Trained classification models  
+    - Evaluated accuracy  
+
+    **Tech Stack:** Python, Pandas, Scikit-learn  
+
+    [🔗 View Project](https://github.com/abhishekkashyap78/iris-flower-classification)
+    """)
+
     st.markdown("---")
 
-    st.markdown("## 🤖 Machine Learning Projects")
     st.markdown("""
-    - Iris Flower Classification  
-    - Spam Message Classifier  
-    - Food Sentiment Analyzer  
-    - Face Identification System (Tkinter + OpenCV)
+    ### 📧 Spam Message Classifier
+    **Description:**  
+    Developed an NLP-based model to classify messages as **Spam** or **Not Spam**.
+
+    **What I Did:**  
+    - Text cleaning & vectorization (TF-IDF)  
+    - Trained ML classification models  
+    - Built prediction pipeline  
+
+    **Tech Stack:** Python, NLP, Scikit-learn  
+
+    [🔗 View Project](https://github.com/abhishekkashyap78/Spam-project)
+    """)
+
+    st.markdown("---")
+
+    st.markdown("""
+    ### 🍔 Food Sentiment Analyzer
+    **Description:**  
+    A sentiment analysis system that classifies food reviews as **Positive, Negative, or Neutral**.
+
+    **What I Did:**  
+    - NLP preprocessing  
+    - Sentiment modeling  
+    - Streamlit-based interface  
+
+    **Tech Stack:** Python, NLP, Streamlit  
+
+    [🔗 View Project](https://github.com/abhishekkashyap78/Food-Sentiment-Analyzer)
+    """)
+
+    st.markdown("---")
+
+    st.markdown("""
+    ### 🧑‍🦰 Face Identification System
+    **Description:**  
+    A real-time face identification system using computer vision and a GUI-based application.
+
+    **What I Did:**  
+    - Face detection & recognition  
+    - Tkinter-based desktop interface  
+    - Camera/video input processing  
+
+    **Tech Stack:** Python, OpenCV, Tkinter  
+
+    [🔗 View Project](https://github.com/abhishekkashyap78/Face_Identification_tkinter)
     """)
 
 # =========================
@@ -137,69 +256,32 @@ elif page == "📂 Projects":
 # =========================
 elif page == "📄 Resume":
     st.title("📄 Resume")
-    st.subheader("Abhishek Kashyap — Data Analyst | ML Enthusiast")
 
     st.markdown("""
-    ### 🧾 Professional Summary
-    Aspiring Data Analyst and Machine Learning Engineer with hands-on experience
-    in SQL automation, Power BI dashboards, and end-to-end ML applications.
+    ### Professional Summary
+    Aspiring Data Analyst & ML Engineer with experience in Power BI dashboards,
+    SQL automation, and machine learning applications.
     """)
 
     st.markdown("""
-    ### 🛠️ Technical Skills
+    ### Skills
     - Python, SQL  
-    - Pandas, NumPy, Power BI  
-    - Machine Learning, NLP, Computer Vision  
-    - Streamlit, Git, GitHub
+    - Power BI, Excel  
+    - Machine Learning, NLP  
+    - Streamlit, GitHub
     """)
-
-    st.markdown("""
-    ### 📌 Key Projects
-    - Face Identification System  
-    - Food Sentiment Analyzer  
-    - Spam Message Classifier  
-    - Banking Automation System  
-    - Power BI Dashboards
-    """)
-
-    st.markdown("### ⬇️ Download Resume")
-    try:
-        with open("Abhishek_Kashyap_Resume.pdf", "rb") as f:
-            st.download_button(
-                "📄 Download Resume (PDF)",
-                f,
-                file_name="Abhishek_Kashyap_Resume.pdf",
-                mime="application/pdf"
-            )
-    except:
-        st.warning("Resume PDF not found.")
-
-# =========================
-# DEMO PAGES
-# =========================
-elif page == "🧪 ML Demo: Iris Classifier":
-    st.title("🧪 Iris Flower Classifier")
-    st.success("🌸 Predicted Species: Setosa (Demo)")
-
-elif page == "📧 ML Demo: Spam Classifier":
-    st.title("📧 Spam Classifier")
-    if st.button("Predict"):
-        st.success("✅ Not Spam (Demo)")
-
-elif page == "🍔 ML Demo: Food Sentiment Analyzer":
-    st.title("🍔 Food Sentiment Analyzer")
-    if st.button("Analyze"):
-        st.success("😊 Positive Sentiment (Demo)")
 
 # =========================
 # CONTACT PAGE
 # =========================
 elif page == "📬 Contact":
     st.title("📬 Contact Me")
+
     st.markdown("""
     **📞 Phone:** 8755679321  
     **📧 Email:** abhishekkashyap@gmail.com  
     **🐙 GitHub:** https://github.com/abhishekkashyap78  
     **📍 Location:** India
     """)
-    st.write("Thank you for visiting my portfolio 🙌")
+
+    st.success("Thank you for visiting my portfolio 🙌")
