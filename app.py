@@ -1,4 +1,5 @@
 import streamlit as st
+import os
 
 # =========================
 # Page Config
@@ -40,6 +41,7 @@ page = st.sidebar.radio(
     [
         "🏠 Home",
         "📂 Projects",
+        "📜 Certificates",
         "📄 Resume",
         "📬 Contact"
     ]
@@ -250,6 +252,69 @@ elif page == "📂 Projects":
 
     [🔗 View Project](https://github.com/abhishekkashyap78/Face_Identification_tkinter)
     """)
+
+# =========================
+# CERTIFICATES PAGE
+# =========================
+elif page == "📜 Certificates":
+    st.title("📜 My Certifications")
+
+    st.markdown("""
+    ### 🏅 Data analytics using python and ML certificate
+    - Platform: Great Learning
+    """)
+
+    cert_candidates = [
+        "Data_analytics_using_python_and_ML_certificate.jpg",
+        "certificates/Data_analytics_using_python_and_ML_certificate.jpg",
+        "certificates/Data_analytics_using_python_and_ML_certificate_certificate.jpg",
+    ]
+    cert_path = next((path for path in cert_candidates if os.path.exists(path)), None)
+
+    if cert_path:
+        st.image(cert_path, width=600)
+    else:
+        st.info("Add your certificate image to the project folder.")
+
+    st.markdown("---")
+
+    st.markdown("""
+    ### 📊 Power BI Certificate
+    - Platform: Microsoft / Coursera
+    """)
+
+    powerbi_cert = "certificates/powerbi_certificate.jpg"
+    if os.path.exists(powerbi_cert):
+        st.image(powerbi_cert, width=600)
+    else:
+        st.info("Add your Power BI certificate image.")
+
+    st.markdown("---")
+
+    st.markdown("""
+    ### 🤖 Machine Learning Certificate
+    - Platform: Coursera / Udemy
+    """)
+
+    ml_cert = "certificates/ml_certificate.jpg"
+    if os.path.exists(ml_cert):
+        st.image(ml_cert, width=600)
+    else:
+        st.info("Add your ML certificate image.")
+
+    st.markdown("---")
+
+    # Download certificate example
+    try:
+        with open("certificates/Python_Certificate.pdf", "rb") as pdf:
+            st.download_button(
+                "📄 Download Python Certificate",
+                pdf,
+                file_name="Python_Certificate.pdf",
+                mime="application/pdf"
+            )
+    except FileNotFoundError:
+        pass
 
 # =========================
 # RESUME PAGE
