@@ -82,7 +82,7 @@ if page == "🏠 Home":
 
     st.markdown("---")
     c1, c2, c3 = st.columns(3)
-    c1.metric("Projects", "12+")
+    c1.metric("Projects", "25+")
     c2.metric("Primary Skill", "Python")
     c3.metric("Focus", "Data Analytics & ML")
 
@@ -253,69 +253,63 @@ elif page == "📂 Projects":
     [🔗 View Project](https://github.com/abhishekkashyap78/Face_Identification_tkinter)
     """)
 
+
+
 # =========================
 # CERTIFICATES PAGE
 # =========================
 elif page == "📜 Certificates":
     st.title("📜 My Certifications")
 
-    st.markdown("""
-    ### 🏅 Data analytics using python and ML certificate
-    - Platform: Great Learning
-    """)
-
-    cert_candidates = [
-        "Data_analytics_using_python_and_ML_certificate.jpg",
-        "certificates/Data_analytics_using_python_and_ML_certificate.jpg",
-        "certificates/Data_analytics_using_python_and_ML_certificate_certificate.jpg",
+    certificates = [
+        {
+            "title": "🏅 DUCAT Data Analytics Professional Certificate",
+            "platform": "DUCAT",
+            "image": "certificates/ducat_certificate.jpg"
+        },
+        {
+            "title": "🐍 Python Programming Certificate",
+            "platform": "GUVI & HCL",
+            "image": "certificates/python_certificate.jpg"
+        },
+        {
+            "title": "📊 Data Science Certificate",
+            "platform": "Oracle",
+            "image": "certificates/oracle_datascience.jpg"
+        },
+        {
+            "title": "💼 Internship Certificate",
+            "platform": "S O Infotech (P) Ltd., Noida",
+            "image": "certificates/internship_certificate.jpg"
+        },
+        {
+            "title": "🤖 Virtual Internship",
+            "platform": "IBM Developer Skills Network (Generative AI)",
+            "image": "certificates/ibm_virtual_internship.jpg"
+        },
+        {
+            "title": "✨ Generative AI Professional Certificate",
+            "platform": "Oracle",
+            "image": "certificates/oracle_genai.jpg"
+        },
+        {
+            "title": "📖 Research Presentation",
+            "platform": "ICTEM 2.0 (International Conference)",
+            "image": "certificates/research_presentation.jpg"
+        }
     ]
-    cert_path = next((path for path in cert_candidates if os.path.exists(path)), None)
 
-    if cert_path:
-        st.image(cert_path, width=600)
-    else:
-        st.info("Add your certificate image to the project folder.")
+    for cert in certificates:
+        st.subheader(cert["title"])
+        st.write(f"**Platform:** {cert['platform']}")
 
-    st.markdown("---")
+        image_path = cert["image"]
+        if os.path.exists(image_path):
+            st.image(image_path, width=700)
+        else:
+            st.info(f"Image not found: {image_path}")
 
-    st.markdown("""
-    ### 📊 Power BI Certificate
-    - Platform: Microsoft / Coursera
-    """)
-
-    powerbi_cert = "certificates/powerbi_certificate.jpg"
-    if os.path.exists(powerbi_cert):
-        st.image(powerbi_cert, width=600)
-    else:
-        st.info("Add your Power BI certificate image.")
-
-    st.markdown("---")
-
-    st.markdown("""
-    ### 🤖 Machine Learning Certificate
-    - Platform: Coursera / Udemy
-    """)
-
-    ml_cert = "certificates/ml_certificate.jpg"
-    if os.path.exists(ml_cert):
-        st.image(ml_cert, width=600)
-    else:
-        st.info("Add your ML certificate image.")
-
-    st.markdown("---")
-
-    # Download certificate example
-    try:
-        with open("certificates/Python_Certificate.pdf", "rb") as pdf:
-            st.download_button(
-                "📄 Download Python Certificate",
-                pdf,
-                file_name="Python_Certificate.pdf",
-                mime="application/pdf"
-            )
-    except FileNotFoundError:
-        pass
-
+        st.markdown("---")
 # =========================
 # RESUME PAGE
 # =========================
