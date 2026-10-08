@@ -1,5 +1,5 @@
 import os
-import streamlit as st  # type: ignore[import]
+import streamlit as st
 
 # =========================
 # Page Config
@@ -474,8 +474,8 @@ def render_home() -> None:
         f"""
         <div class="kpi-row">
             <div class="kpi-tile" style="--accent:{ACCENT['powerbi']}">
-                <div class="kpi-value">25+</div>
-                <div class="kpi-label">Projects</div>
+                <div class="kpi-value">30</div>
+                <div class="kpi-label">Power BI Dashboards in 30 Days</div>
             </div>
             <div class="kpi-tile" style="--accent:{ACCENT['sql']}">
                 <div class="kpi-value">Python</div>
@@ -492,7 +492,13 @@ def render_home() -> None:
 
 
 def render_projects() -> None:
-    page_header("Work", "My Projects", "Dashboards, pipelines and models — grouped by the tool that built them.", ACCENT["powerbi"])
+    page_header("30-Day Challenge", "30 Power BI Dashboards in 30 Days", "A month-long sprint turning business questions into interactive reports.", ACCENT["powerbi"])
+    challenge_col, projects_col = st.columns([1, 2])
+    with challenge_col:
+        st.metric("Dashboards completed", "30 / 30")
+    with projects_col:
+        st.markdown("Selected dashboards from the challenge are featured below, alongside my SQL and machine learning work.")
+        st.markdown("[Explore all 30 dashboards on GitHub](https://github.com/abhishekkashyap78/30-Days-30-Dashboards)")
     render_project_section("📊 Power BI", get_powerbi_projects(), ACCENT["powerbi"])
     render_project_section("🗄️ SQL", get_sql_projects(), ACCENT["sql"])
     render_project_section("🤖 Machine Learning", get_ml_projects(), ACCENT["ml"])
@@ -528,6 +534,7 @@ def render_resume() -> None:
         - **Tools & Platforms:** Streamlit, Git, GitHub
 
         ### 📌 Key Projects
+        - Completed 30 Power BI dashboards in 30 days
         - Face Identification System (OpenCV, Tkinter)
         - Food Sentiment Analyzer (NLP + Streamlit)
         - Spam Message Classifier (Machine Learning, NLP)
